@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>瞬时优品 · C2C平台原型</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">瞬时优品</div>
+      <nav class="nav">
+        <a href="{{ url_for('home') }}">首页</a>
+        <a href="{{ url_for('publish') }}">发布商品</a>
+        <a href="{{ url_for('manage') }}">商品管理</a>
+        <a href="{{ url_for('messages') }}">消息</a>
+        <a href="{{ url_for('my') }}">我的</a>
+      </nav>
+      <div class="auth">
+        {% if current_nickname %}
+          <span class="nickname">你好，{{ current_nickname }}</span>
+          <a class="btn" href="{{ url_for('logout') }}">退出</a>
+        {% else %}
+          <a class="btn" href="{{ url_for('login') }}">登录</a>
+          <a class="btn" href="{{ url_for('register') }}">注册</a>
+        {% endif %}
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="app-footer">
+      <div>© 2025 瞬时优品 · C2C平台原型</div>
+    </footer>
+  </body>
+</html>
+

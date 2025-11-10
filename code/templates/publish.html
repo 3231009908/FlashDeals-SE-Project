@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>发布商品</h2>
+  <form method="post" class="form">
+    <label>标题
+      <input type="text" name="title" required />
+    </label>
+    <label>描述
+      <textarea name="description" rows="4"></textarea>
+    </label>
+    <div class="row">
+      <label>价格
+        <input type="number" step="0.01" min="0" name="price" required />
+      </label>
+      <label>库存
+        <input type="number" min="1" name="stock" value="1" required />
+      </label>
+    </div>
+    <label>分类ID（数码=1，家居=2，服饰=3...）
+      <input type="number" min="1" name="category_id" />
+    </label>
+    <label>图片URL（可选）
+      <input type="url" name="image_url" />
+    </label>
+    <button type="submit" class="btn primary">发布</button>
+  </form>
+{% endblock %}
+

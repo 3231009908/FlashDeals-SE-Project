@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>消息中心</h2>
+  <div class="tabs">
+    <div class="tab">
+      <h3>我是买家</h3>
+      {% for m in as_buyer %}
+        <div class="msg">
+          <div class="meta">商品ID: {{ m.product_id }} · 时间: {{ m.created_at }}</div>
+          <div class="content">{{ m.content }}</div>
+        </div>
+      {% else %}
+        <div class="empty">暂无消息</div>
+      {% endfor %}
+    </div>
+    <div class="tab">
+      <h3>我是卖家</h3>
+      {% for m in as_seller %}
+        <div class="msg">
+          <div class="meta">商品ID: {{ m.product_id }} · 时间: {{ m.created_at }}</div>
+          <div class="content">{{ m.content }}</div>
+        </div>
+      {% else %}
+        <div class="empty">暂无消息</div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}
+

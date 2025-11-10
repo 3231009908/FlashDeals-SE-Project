@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% set p = item[0] %}
+  {% set t = item[1] %}
+  <section class="detail">
+    <div class="detail-image" style="background-image: url('{{ p.image_url or url_for('static', filename='placeholder.png') }}')"></div>
+    <div class="detail-info">
+      <h2>{{ p.title }}</h2>
+      <div class="price">¥{{ '%.2f'|format(t.price) }}</div>
+      <div class="status">状态：{{ t.status }} · 库存：{{ t.stock }}</div>
+      <p class="desc">{{ p.description or '暂无描述' }}</p>
+      <form method="post" action="{{ url_for('product_want', product_id=p.id) }}">
+        <input type="text" name="content" placeholder="留言给卖家（可选）" />
+        <button type="submit" class="btn primary">我想要</button>
+      </form>
+    </div>
+  </section>
+{% endblock %}
+

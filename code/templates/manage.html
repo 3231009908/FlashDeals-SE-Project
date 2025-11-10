@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>商品管理</h2>
+  <section class="list">
+    {% for p, t in items %}
+      <div class="list-item">
+        <div class="thumb" style="background-image: url('{{ p.image_url or url_for('static', filename='placeholder.png') }}')"></div>
+        <div class="info">
+          <div class="title">{{ p.title }}</div>
+          <div class="meta">价格：¥{{ '%.2f'|format(t.price) }} · 状态：{{ t.status }}</div>
+        </div>
+        <div class="actions">
+          <form method="post" action="{{ url_for('manage_on_sale', product_id=p.id) }}">
+            <button class="btn">上架</button>
+          </form>
+          <form method="post" action="{{ url_for('manage_sold', product_id=p.id) }}">
+            <button class="btn">已售出</button>
+          </form>
+          <form method="post" action="{{ url_for('manage_archive', product_id=p.id) }}">
+            <button class="btn">下架</button>
+          </form>
+        </div>
+      </div>
+    {% else %}
+      <div class="empty">你还没有发布商品，快去发布吧！</div>
+    {% endfor %}
+  </section>
+{% endblock %}
+

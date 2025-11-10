@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>我的</h2>
+  <section class="stats">
+    <div class="stat"><span class="num">{{ metrics.on_sale }}</span><span class="label">在售</span></div>
+    <div class="stat"><span class="num">{{ metrics.sold }}</span><span class="label">已售出</span></div>
+    <div class="stat"><span class="num">{{ metrics.archived }}</span><span class="label">已下架</span></div>
+    <div class="stat"><span class="num">{{ metrics.published }}</span><span class="label">已发布</span></div>
+  </section>
+  <section class="list">
+    {% for p, t in items %}
+      <div class="list-item">
+        <div class="thumb" style="background-image: url('{{ p.image_url or url_for('static', filename='placeholder.png') }}')"></div>
+        <div class="info">
+          <div class="title">{{ p.title }}</div>
+          <div class="meta">价格：¥{{ '%.2f'|format(t.price) }} · 状态：{{ t.status }}</div>
+        </div>
+      </div>
+    {% else %}
+      <div class="empty">暂无数据</div>
+    {% endfor %}
+  </section>
+{% endblock %}
+

@@ -1,0 +1,84 @@
+/* Coral orange gradient theme and basic layout */
+:root {
+  --primary: #FF7F50; /* Coral */
+  --gradient-start: #FF7F50;
+  --gradient-end: #FFB199;
+  --bg: #f8f9fb;
+  --text: #333;
+  --muted: #777;
+  --success: #2e7d32;
+  --error: #c62828;
+  --info: #1565c0;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; color: var(--text); background: var(--bg); }
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+  color: white;
+}
+.app-header .brand { font-weight: 700; font-size: 18px; }
+.app-header .nav a { color: white; margin-right: 12px; text-decoration: none; }
+.app-header .auth .btn { margin-left: 8px; }
+.nickname { margin-right: 8px; }
+
+.app-footer { text-align: center; color: var(--muted); padding: 24px; }
+
+.container { max-width: 1000px; margin: 20px auto; padding: 0 12px; }
+
+.flash-container { max-width: 1000px; margin: 10px auto; padding: 0 12px; }
+.flash { padding: 8px 12px; border-radius: 6px; margin-bottom: 8px; }
+.flash.success { background: #e8f5e9; color: var(--success); }
+.flash.error { background: #ffebee; color: var(--error); }
+.flash.info { background: #e3f2fd; color: var(--info); }
+
+.btn { border: none; background: white; color: var(--text); padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+.btn.primary { background: var(--primary); color: white; }
+
+.form { display: grid; gap: 10px; max-width: 480px; }
+.form input, .form textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.hero { background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end)); color: white; border-radius: 10px; padding: 24px; }
+.hero h1 { margin: 0 0 8px 0; }
+.hero p { margin: 0; opacity: 0.9; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+.card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.card-image { height: 140px; background-size: cover; background-position: center; }
+.card-body { padding: 10px; }
+.card .title { margin: 0 0 6px 0; font-size: 16px; }
+.card .meta { display: flex; justify-content: space-between; color: var(--muted); }
+.status.on_sale { color: var(--success); }
+.status.pending_review { color: var(--info); }
+.status.sold { color: var(--error); }
+.status.archived { color: var(--muted); }
+
+.detail { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.detail-image { background: white; border-radius: 10px; height: 320px; background-size: cover; background-position: center; }
+.detail-info .price { font-size: 20px; color: var(--primary); margin: 8px 0; }
+.detail-info .status { color: var(--muted); }
+.detail-info .desc { background: white; padding: 12px; border-radius: 10px; }
+
+.list { display: grid; gap: 10px; }
+.list-item { background: white; display: grid; grid-template-columns: 120px 1fr auto; align-items: center; padding: 10px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.thumb { width: 100%; height: 80px; background-size: cover; background-position: center; border-radius: 8px; }
+.info .title { font-weight: 600; margin-bottom: 6px; }
+.info .meta { color: var(--muted); }
+.actions form { display: inline-block; margin-left: 8px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+.stat { background: white; border-radius: 10px; padding: 12px; text-align: center; }
+.stat .num { font-size: 22px; font-weight: 700; }
+.stat .label { color: var(--muted); }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.msg { background: white; padding: 10px; border-radius: 10px; }
+.msg .meta { color: var(--muted); margin-bottom: 6px; }
+
